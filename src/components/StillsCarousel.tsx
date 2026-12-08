@@ -1,15 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { ProductionStill } from '@/types/portfolio';
 import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { EASE_CINEMA, VIEWPORT_ONCE } from '@/lib/motion';
 
 export default function StillsCarousel() {
   const { data } = usePortfolio();
   const { productionStills } = data;
   const [selectedStill, setSelectedStill] = useState<ProductionStill | null>(null);
+
+  useEffect(() => {
+    if (!selectedStill) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedStill(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedStill]);
 
   if (!productionStills || productionStills.length === 0) return null;
 
@@ -20,16 +30,20 @@ export default function StillsCarousel() {
     <section className="section-light w-full py-16 sm:py-24 md:py-32 overflow-hidden border-t border-black/10 max-w-full" id="stills">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-12 w-full">
         
-        {/* Section Header with Bi-Directional Scroll Animation */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 pb-8"
         >
-          <div>
-            <h2
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: '105%', opacity: 0.001 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.75, ease: EASE_CINEMA }}
               className="text-ink font-display font-black uppercase leading-none"
               style={{
                 fontFamily: 'var(--font-syne)',
@@ -38,7 +52,7 @@ export default function StillsCarousel() {
               }}
             >
               Visual Vault
-            </h2>
+            </motion.h2>
           </div>
           <p className="font-mono text-inkLight text-xs sm:text-sm">
             <strong className="text-ink font-bold">{productionStills.length}</strong> FRAMES
@@ -46,12 +60,12 @@ export default function StillsCarousel() {
         </motion.div>
       </div>
 
-      {/* Infinite Dual Track Marquee with Bi-Directional Animation — Pure Clean Visuals */}
+      {/* Infinite Dual Track Marquee — Pure Clean Visuals */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.65, ease: EASE_CINEMA }}
         className="w-full max-w-full space-y-3 sm:space-y-5 overflow-hidden select-none"
       >
         
@@ -104,15 +118,19 @@ export default function StillsCarousel() {
       {/* Ultra-Clean Fullscreen Lightbox Modal (No Captions, Pure Photo) */}
       <AnimatePresence>
         {selectedStill && (
-          <div
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-lg flex items-center justify-center p-3 sm:p-6 md:p-8"
             onClick={() => setSelectedStill(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: EASE_CINEMA }}
               className="relative max-w-5xl w-full bg-black/95 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col items-center justify-center"
               onClick={e => e.stopPropagation()}
             >
@@ -134,7 +152,7 @@ export default function StillsCarousel() {
                 className="w-full max-h-[82dvh] sm:max-h-[86vh] object-contain bg-black"
               />
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>

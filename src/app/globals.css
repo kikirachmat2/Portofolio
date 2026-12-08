@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   html {
-    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
   }
 
@@ -45,12 +50,6 @@
   color: #FFFFFF;
 }
 
-/* ─── HARDWARE ACCELERATED VIDEO & MEDIA RENDERING ───── */
-video, img {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-}
-
 /* ─── EDITORIAL TYPOGRAPHY ──────────────────────────── */
 .t-display {
   font-family: var(--font-syne), sans-serif;
@@ -71,12 +70,11 @@ video, img {
   position: relative;
   overflow: hidden;
   cursor: pointer;
-  will-change: transform, opacity;
 }
 
 .project-card video,
 .project-card img {
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
   width: 100%;
   height: 100%;
 }
@@ -107,21 +105,23 @@ video, img {
   100% { transform: translate3d(0%, 0, 0); }
 }
 
-.animate-marquee {
-  animation: marquee 35s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-reverse {
-  animation: marquee-reverse 35s linear infinite;
-  will-change: transform;
-}
-
-@media (max-width: 640px) {
+@media (prefers-reduced-motion: no-preference) {
   .animate-marquee {
-    animation-duration: 25s;
+    animation: marquee 35s linear infinite;
+    will-change: transform;
   }
+
   .animate-marquee-reverse {
-    animation-duration: 25s;
+    animation: marquee-reverse 35s linear infinite;
+    will-change: transform;
+  }
+
+  @media (max-width: 640px) {
+    .animate-marquee {
+      animation-duration: 25s;
+    }
+    .animate-marquee-reverse {
+      animation-duration: 25s;
+    }
   }
 }

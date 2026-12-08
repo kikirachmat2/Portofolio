@@ -1,19 +1,47 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import { EASE_CINEMA, VIEWPORT_ONCE } from '@/lib/motion';
 
 export default function ContactSection() {
   const { data } = usePortfolio();
   const { profile } = data;
+  const footerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    const video = videoRef.current;
+    if (!footer || !video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <footer className="w-full relative bg-[#0A0A0A] text-[#F0ECE5] overflow-hidden" id="contact">
+    <footer
+      ref={footerRef}
+      className="w-full relative bg-[#0A0A0A] text-[#F0ECE5] overflow-hidden"
+      id="contact"
+    >
       {/* Cinematic ambient video horizon */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
         <video
-          autoPlay
+          ref={videoRef}
           muted
           loop
           playsInline
@@ -33,20 +61,10 @@ export default function ContactSection() {
 
       {/* Main Footer Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 md:pt-32 pb-12 sm:pb-16 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="pb-12 sm:pb-16 border-b border-white/10"
-        >
+        <div className="pb-12 sm:pb-16 border-b border-white/10">
           <div className="flex flex-col mb-8 sm:mb-12 select-none">
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="text-white font-display font-black uppercase tracking-tighter leading-[0.84] block"
+            <h2
+              className="text-white font-display font-black uppercase tracking-tighter leading-[0.84] block overflow-hidden"
               style={{
                 fontFamily: 'var(--font-syne)',
                 fontSize: 'clamp(3.8rem, 13vw, 10rem)',
@@ -54,14 +72,18 @@ export default function ContactSection() {
                 overflowWrap: 'normal',
               }}
             >
-              Kiki
-            </motion.h2>
-            <motion.span
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-gray-300 to-gray-500 font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.9] block mt-1 sm:mt-2"
+              <motion.span
+                initial={prefersReduced ? { opacity: 1 } : { y: '105%', opacity: 0.001 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.85, delay: 0.05, ease: EASE_CINEMA }}
+                className="block"
+              >
+                Kiki
+              </motion.span>
+            </h2>
+            <span
+              className="font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.9] block mt-1 sm:mt-2 overflow-hidden"
               style={{
                 fontFamily: 'var(--font-syne)',
                 fontSize: 'clamp(2rem, 7vw, 5.5rem)',
@@ -69,12 +91,26 @@ export default function ContactSection() {
                 overflowWrap: 'normal',
               }}
             >
-              Rachmat.
-            </motion.span>
+              <motion.span
+                initial={prefersReduced ? { opacity: 1 } : { y: '105%', opacity: 0.001 }}
+                whileInView={{ y: '0%', opacity: 1 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.85, delay: 0.14, ease: EASE_CINEMA }}
+                className="block text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-gray-300 to-gray-500"
+              >
+                Rachmat.
+              </motion.span>
+            </span>
           </div>
 
           {/* Understated, Clean Text Links (Email and Instagram) */}
-          <div className="flex flex-wrap items-center gap-6 sm:gap-10 font-mono text-xs sm:text-sm text-gray-400">
+          <motion.div
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.6, delay: 0.18, ease: EASE_CINEMA }}
+            className="flex flex-wrap items-center gap-6 sm:gap-10 font-mono text-xs sm:text-sm text-gray-400"
+          >
             <div className="flex items-center gap-2">
               <span className="text-gray-600 uppercase tracking-widest text-[10px]">Email</span>
               <a
@@ -96,15 +132,15 @@ export default function ContactSection() {
                 @kikiirch
               </a>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Bottom Minimal Copyright & Location */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.5, delay: 0.2 }}
           className="pt-6 sm:pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] sm:text-xs font-mono text-gray-500"
         >
           <div>

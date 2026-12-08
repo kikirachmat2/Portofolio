@@ -44,8 +44,43 @@ export const brandLogos: BrandLogo[] = [
 ];
 
 export const projects: Project[] = [
-  // 1. Darah Nyai
-  {
+  // 1. PUMA x McLaren
+    {
+    slug: "puma-x-mclaren",
+    title: "PUMA x McLaren",
+    category: "Commercial",
+    client: "PUMA x McLaren, Aman Studio",
+    role: "Unit Production Manager",
+    description: "Rangkaian konten campaign kolaborasi PUMA x McLaren Racing untuk region South East Asia. Menampilkan produk apparel & footwear dengan pendekatan visual dinamis bernuansa motorsport di feed dan reels Instagram.",
+    posterUrl: "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled.jpg",
+    previewVideoUrl: "/assets/projects/puma-x-mclaren-aman-studio/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DUxJDSFj2Wp/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: true,
+    order: 1,
+    tags: ["Campaign", "Fashion", "PUMA", "McLaren F1"],
+    gallery: [
+      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU_1.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU_3.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Check_out_the_MCL40_and_t.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_sp.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the_1.jpg",
+      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the_3.jpg",
+    ],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUxJDSFj2Wp/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 1" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUo-206iTpk/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 2" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUnmGnAkTOz/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 3" },
+      { platform: "instagram", url: "https://www.instagram.com/p/DUpO304kf3L/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Lookbook Post 1" },
+      { platform: "instagram", url: "https://www.instagram.com/p/DUo-0eeCWcq/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Lookbook Post 2" },
+    ],
+  },
+
+  // 2. Darah Nyai
+    {
     slug: "darah-nyai",
     title: "Darah Nyai",
     category: "Feature Film",
@@ -57,7 +92,7 @@ export const projects: Project[] = [
     externalUrl: "https://youtu.be/xsxIyOvE26M?si=AjJftsSfPz1v8YDO",
     externalPlatform: "youtube",
     featured: true,
-    order: 1,
+    order: 2,
     tags: ["Feature Film", "Horror", "Drama", "Imajinarium", "Cinepolis"],
     gallery: [
       "/assets/projects/darah-nyai-imajinarium-pictures/DSC00063.JPG",
@@ -82,11 +117,41 @@ export const projects: Project[] = [
     ],
   },
 
-  // 2. Insert Reguler
-  {
+  // 3. Firasat - Selfi Yamma
+    {
+    slug: "selfi-yamma-firasat",
+    title: "Firasat - Selfi Yamma",
+    category: "Music Video",
+    client: "Seven Production / Sunyata Studio",
+    role: "Line Producer",
+    description: "Official Music Video lagu 'Firasat' oleh penyanyi Selfi Yamma. Produksi bernuansa dramatis dengan tata artistik dan pencahayaan sinematik kuat. Ditayangkan di YouTube.",
+    posterUrl: "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205521.png",
+    previewVideoUrl: "/assets/projects/firasat-selfi-yamma-sunyata-studio/preview_15s.mp4",
+    externalUrl: "https://youtu.be/yqi4CVUdPIk?si=VFvlmxvv4_gGda1u",
+    externalPlatform: "youtube",
+    featured: true,
+    order: 3,
+    tags: ["Music Video", "Sunyata Studio", "Selfi Yamma"],
+    gallery: [
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205521.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205637.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205846.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210058.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210153.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210419.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210500.png",
+      "/assets/projects/firasat-selfi-yamma-sunyata-studio/image_2025-06-17_210847858.png",
+    ],
+    videos: [
+      { platform: "youtube", url: "https://youtu.be/yqi4CVUdPIk?si=VFvlmxvv4_gGda1u", label: "Official MV (YouTube)" },
+    ],
+  },
+
+  // 4. Insert Reguler
+    {
     slug: "insert-reguler",
     title: "Insert Reguler",
-    category: "Infotainment",
+    category: "TV & Broadcast",
     client: "TRANS TV",
     role: "Production Assistant",
     description: "Program infotainment harian unggulan TRANS TV yang menghadirkan liputan eksklusif selebritas dan dinamika industri hiburan tanah air. Tayang reguler dengan format Insert Pagi, Siang, Today, dan Story.",
@@ -95,7 +160,7 @@ export const projects: Project[] = [
     externalUrl: "https://youtu.be/92hW5Bcn1hI?si=UR-s6vKJigenvAOm",
     externalPlatform: "youtube",
     featured: true,
-    order: 2,
+    order: 4,
     tags: ["TRANS TV", "Insert", "Infotainment", "Broadcast", "Series"],
     gallery: ["/assets/projects/insert-transtv-reguler/poster.jpg"],
     videos: [
@@ -108,8 +173,28 @@ export const projects: Project[] = [
     ],
   },
 
-  // 3. Anonymous Love By Rejoice
-  {
+  // 5. Kopi Kenangan Manifesto
+    {
+    slug: "kopi-kenangan-manifesto",
+    title: "Kopi Kenangan Manifesto",
+    category: "Commercial",
+    client: "Kopi Kenangan, Aman Studio",
+    role: "Unit Production Manager",
+    description: "Brand film manifesto Kopi Kenangan dengan pendekatan naratif untuk menyampaikan nilai dan visi brand ke audiens yang lebih luas. Ditayangkan di YouTube.",
+    posterUrl: "/assets/projects/manifesto-kopi-kenangan-aman-studio/poster.jpg",
+    previewVideoUrl: "/assets/projects/manifesto-kopi-kenangan-aman-studio/preview_15s.mp4",
+    externalUrl: "https://youtu.be/HAWMCxWKBgk?si=CDWKJHJYNtgYIdmJ",
+    externalPlatform: "youtube",
+    featured: true,
+    order: 5,
+    tags: ["Company Profile", "Brand Film", "Kopi Kenangan"],
+    videos: [
+      { platform: "youtube", url: "https://youtu.be/HAWMCxWKBgk?si=CDWKJHJYNtgYIdmJ", label: "Manifesto (YouTube)" },
+    ],
+  },
+
+  // 6. Anonymous Love By Rejoice
+    {
     slug: "love-by-rejoice",
     title: "Anonymous Love By Rejoice",
     category: "Series",
@@ -121,7 +206,7 @@ export const projects: Project[] = [
     externalUrl: "https://www.tiktok.com/@leopicturesofficial/video/7481234654016851255?is_from_webapp=1&sender_device=pc&web_id=7646723520642876929",
     externalPlatform: "tiktok",
     featured: true,
-    order: 3,
+    order: 6,
     tags: ["Mini Series", "TikTok", "Rejoice", "Leo Pictures"],
     gallery: [
       "/assets/projects/anonymous-love-by-rejoice-leo-pictures/WhatsApp_Image_2025-03-14_at_0.jpg",
@@ -144,8 +229,296 @@ export const projects: Project[] = [
     ],
   },
 
-  // 4. Reku Relaunch Pack
+  // 7. Jurus Jitu - Harra
+    {
+    slug: "harra-jurus-jitu",
+    title: "Jurus Jitu - Harra",
+    category: "Music Video",
+    client: "Bloom Pictures",
+    role: "Unit Production Manager",
+    description: "Official Music Video 'Jurus Jitu' oleh band Harra. Visual dinamis penuh warna dengan koreografi set dan blocking kamera energik. Ditayangkan di YouTube.",
+    posterUrl: "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003522.png",
+    previewVideoUrl: "/assets/projects/jurus-jitu-harra-bloom-pictures/preview_15s.mp4",
+    externalUrl: "https://youtu.be/9xd-DQMDrHw?si=uJFW-FH8nrJfWK5C",
+    externalPlatform: "youtube",
+    featured: true,
+    order: 7,
+    tags: ["Music Video", "Bloom Pictures", "Harra"],
+    gallery: [
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003522.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003535.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003547.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003600.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003615.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003625.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003637.png",
+      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003651.png",
+    ],
+    videos: [
+      { platform: "youtube", url: "https://youtu.be/9xd-DQMDrHw?si=uJFW-FH8nrJfWK5C", label: "Official MV (YouTube)" },
+    ],
+  },
+
+  // 8. The Forestine - Ciputra CitraGarden City
+    {
+    slug: "the-forestine-ciputra",
+    title: "The Forestine - Ciputra CitraGarden City",
+    category: "Commercial",
+    client: "Ciputra CitraGarden City / Berimajinasi Ria",
+    role: "Unit Production Manager",
+    description: "Konten promosi properti untuk klaster The Forestine, Ciputra CitraGarden City, menonjolkan konsep hunian asri lewat pendekatan sinematik. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/the-forestine-ciputra-citygarden-berimajinasi-ria/poster.jpg",
+    previewVideoUrl: "/assets/projects/the-forestine-ciputra-citygarden-berimajinasi-ria/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DUFqhCXEuee/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: true,
+    order: 8,
+    tags: ["Commercial", "Property", "Ciputra"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUFqhCXEuee/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
+    ],
+  },
+
+  // 9. Kuis Digoda
   {
+    slug: "kuis-digoda",
+    title: "Kuis Digoda",
+    category: "TV & Broadcast",
+    client: "TRANS TV",
+    role: "Production Assistant",
+    description: "Program kuis musik dangdut prime-time TRANS TV yang dipandu Irfan Hakim, menghadirkan tantangan tebak lagu, adu cengkok, dan tebak biduan asli bersama artis serta bintang tamu tanah air. Tayang reguler dengan rangkaian episode dan highlight resmi di YouTube TRANS TV Official.",
+    posterUrl: "/assets/projects/kuis-digoda-transtv/poster.jpg",
+    externalUrl: "https://youtube.com/playlist?list=PLfO_stO9VwU0&si=MHX5v6truqeg_gl3",
+    externalPlatform: "youtube",
+    featured: true,
+    order: 9,
+    tags: ["TRANS TV", "Kuis Digoda", "TV Program", "Broadcast", "YouTube Playlist"],
+    gallery: [
+      "/assets/projects/kuis-digoda-transtv/poster.jpg",
+      "/assets/projects/kuis-digoda-transtv/still-2.jpg",
+      "/assets/projects/kuis-digoda-transtv/still-3.jpg",
+      "/assets/projects/kuis-digoda-transtv/still-4.jpg",
+      "/assets/projects/kuis-digoda-transtv/still-5.jpg",
+    ],
+    videos: [
+      { platform: "youtube", url: "https://youtube.com/playlist?list=PLfO_stO9VwU0&si=MHX5v6truqeg_gl3", label: "Full Playlist | KUIS DIGODA 2026" },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=E0-LsnDX6Fc&list=PLfO_stO9VwU0", label: "Tim Ebel Cobra Battle Dangdut (7/12/26) P1" },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=7aI_7RdW22E&list=PLfO_stO9VwU0", label: "Cengkoknya Meliuk-liuk (7/12/26) P2" },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=r9NZP_6K-SU&list=PLfO_stO9VwU0", label: "Ngaku Jago Dangdut (7/12/26) P3" },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=myZCs1DOhgs&list=PLfO_stO9VwU0", label: "Battle Pengetahuan Dangdut (4/12/26) P1" },
+      { platform: "youtube", url: "https://www.youtube.com/watch?v=9FpV8YlAXHI&list=PLfO_stO9VwU0", label: "Plot Twist! Dia Beneran Biduan (4/12/26) P3" },
+    ],
+  },
+
+  // 10. SoKlin EDP Series
+  {
+    slug: "soklin-edp",
+    title: "SoKlin EDP Series",
+    category: "Series",
+    client: "SoKlin, Temata Studios",
+    role: "Clapper",
+    description: "Mini series vertikal 3 episode 'Cintaku Dimaling Satpam' untuk lini SoKlin Eau de Parfum produksi Temata Studios. Mengangkat kisah romansa dan takdir bertema wangi berkelas dalam format micro-drama di YouTube Shorts.",
+    posterUrl: "/assets/projects/soklin-edp-temata-studios/poster.jpg",
+    externalUrl: "https://youtube.com/shorts/ULVCMOCfpRs?si=cqtBOrzRNdwxH8Kg",
+    externalPlatform: "youtube",
+    featured: false,
+    order: 10,
+    tags: ["Mini Series", "YouTube Shorts", "SoKlin EDP", "Temata Studios"],
+    gallery: [
+      "/assets/projects/soklin-edp-temata-studios/poster.jpg",
+      "/assets/projects/soklin-edp-temata-studios/eps-2.jpg",
+      "/assets/projects/soklin-edp-temata-studios/eps-3.jpg",
+    ],
+    videos: [
+      { platform: "youtube", url: "https://youtube.com/shorts/ULVCMOCfpRs?si=cqtBOrzRNdwxH8Kg", label: "Eps 1 — Cintaku Dimaling Satpam (Shorts)" },
+      { platform: "youtube", url: "https://youtube.com/shorts/udd-mmXg-9o?si=NebrOhsyjeHOUSoq", label: "Eps 2 — Cintaku Dimaling Satpam (Shorts)" },
+      { platform: "youtube", url: "https://youtube.com/shorts/09NwYUYzLsc?si=rd8YuhNjV4FSRc-z", label: "Eps 3 — Cintaku Dimaling Satpam (Shorts)" },
+    ],
+  },
+
+  // 11. Allianz - Official Music Video
+    {
+    slug: "allianz-music-video",
+    title: "Allianz - Official Music Video",
+    category: "Music Video",
+    client: "Allianz, Berimajinasi Ria",
+    role: "Unit Production Manager",
+    description: "Music video resmi untuk brand campaign Allianz, memadukan narasi musikal dengan pesan perlindungan dalam format storytelling yang emosional. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/allianz-berimajinasi-ria/poster.jpg",
+    previewVideoUrl: "/assets/projects/allianz-berimajinasi-ria/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DUKlQvXEptT/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 11,
+    tags: ["Music Video", "Allianz", "Brand Campaign"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUKlQvXEptT/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Instagram Cut 1" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DUKksk3klTU/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Instagram Cut 2" },
+    ],
+  },
+
+  // 12. Kopi Kenangan x Drink Beng-beng
+    {
+    slug: "kopi-kenangan-x-beng-beng",
+    title: "Kopi Kenangan x Drink Beng-beng",
+    category: "Commercial",
+    client: "Kopi Kenangan, Aman Studio",
+    role: "Unit Production Manager",
+    description: "Konten kolaborasi Kopi Kenangan x Drink Beng-beng, kampanye produk cross-brand dengan eksekusi visual playful untuk media sosial. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/kopken-x-bengbeng-aman-studio/poster.jpg",
+    previewVideoUrl: "/assets/projects/kopken-x-bengbeng-aman-studio/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DVNT0_iCRhD/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 12,
+    tags: ["Commercial", "Digital Ads", "Kopi Kenangan"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DVNT0_iCRhD/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
+    ],
+  },
+
+  // 13. Detik-detik Dalam Hidup
+    {
+    slug: "detik-detik-dalam-hidup",
+    title: "Detik-detik Dalam Hidup",
+    category: "Series",
+    client: "Menjadi Manusia, Sunyata Studio",
+    role: "Clapper",
+    description: "Mini series antologi drama kehidupan yang mengeksplorasi pilihan hidup dan kedewasaan. Campaign content untuk channel Menjadi Manusia dalam 5 edisi yang tayang di Instagram.",
+    posterUrl: "/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/poster.jpg",
+    previewVideoUrl: "/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/C6i7gm4SVxW/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 13,
+    tags: ["Campaign", "Menjadi Manusia", "Drama"],
+    gallery: ["/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/poster.jpg"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/C6i7gm4SVxW/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 1 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/C818wyZyw_E/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 2 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/C-aRsM8ybHA/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 3 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/C_vGA4ByLrO/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 4 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DITjZJySgvg/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 5 (IG Reel)" },
+    ],
+  },
+
+  // 14. Temu Bertamu - Gia Sabila
+    {
+    slug: "temu-bertamu-gia-sabila",
+    title: "Temu Bertamu - Gia Sabila",
+    category: "Music Video",
+    client: "Trinity Optima Production",
+    role: "Art Crew",
+    description: "Official Music Video untuk Gia Sabila berjudul 'Temu Bertamu' di bawah naungan Trinity Optima Production. Ditayangkan di YouTube.",
+    posterUrl: "/assets/projects/temu-bertamu-gia-sabila-trinity-optima/poster.jpg",
+    previewVideoUrl: "/assets/projects/temu-bertamu-gia-sabila-trinity-optima/preview_15s.mp4",
+    externalUrl: "https://youtu.be/vhJbjb4P1Cc?si=fYlpyw4aPzQJr1wo",
+    externalPlatform: "youtube",
+    featured: false,
+    order: 14,
+    tags: ["Music Video", "Trinity Optima", "Gia Sabila"],
+    videos: [
+      { platform: "youtube", url: "https://youtu.be/vhJbjb4P1Cc?si=fYlpyw4aPzQJr1wo", label: "Official MV (YouTube)" },
+    ],
+  },
+
+  // 15. Royale by SoKlin Series
+    {
+    slug: "royale-by-soklin",
+    title: "Royale by SoKlin Series",
+    category: "Series",
+    client: "Royale by SoKlin, Temata Studios",
+    role: "Clapper",
+    description: "Mini series 4 episode untuk lini produk premium Royale by SoKlin, dengan eksekusi visual elevated. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/royale-by-soklin-temata-studios/poster.jpg",
+    previewVideoUrl: "/assets/projects/royale-by-soklin-temata-studios/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DcDu2_5jekB/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 15,
+    tags: ["Mini Series", "Royale by SoKlin", "Temata Studios"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DcDu2_5jekB/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 1 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DcP0rDVAPfS/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 2 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DcvgaeEiPEz/?igsi=bWpsejMwMW5jMDNi", label: "Eps 3 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/Dc8YW3VnAM0/?stkn=MXRqbG84ZDh3MjNwOQ==", label: "Eps 4 (IG Reel)" },
+    ],
+  },
+
+  // 16. My Love Bedcover
+    {
+    slug: "my-love-bedcover",
+    title: "My Love Bedcover",
+    category: "Commercial",
+    client: "My Love, Berimajinasi Ria",
+    role: "Unit Production Manager",
+    description: "TVC produk bedcover My Love dengan pendekatan visual homey dan lifestyle, menonjolkan tekstur serta kenyamanan produk. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/my-love-bedcover-berimajinasi-rua/poster.jpg",
+    previewVideoUrl: "/assets/projects/my-love-bedcover-berimajinasi-rua/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DW56ABYj_y5/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 16,
+    tags: ["Commercial", "TVC", "My Love"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DW56ABYj_y5/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
+    ],
+  },
+
+  // 17. Bintang Fajar
+    {
+    slug: "bintang-fajar",
+    title: "Bintang Fajar",
+    category: "Short Film",
+    client: "SAE Indonesia",
+    role: "Line Producer",
+    description: "Film pendek fiksi naratif yang mengeksplorasi perjuangan dan dinamika metropolitan dengan pendekatan visual atmosferik malam hari.",
+    posterUrl: "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_2.jpg",
+    featured: false,
+    order: 17,
+    tags: ["Short Film", "SAE Indonesia", "Drama"],
+    gallery: [
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_2.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.21.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.21_1_.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.22.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.22_1_.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.23.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-17_at_0.jpg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_1.jpeg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.17.52.jpeg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.18.29.jpeg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.20.08.jpeg",
+      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.20.52.jpeg",
+    ],
+    videos: [],
+  },
+
+  // 18. Top Coffee Cappuccino Series
+    {
+    slug: "top-coffee-cappuccino",
+    title: "Top Coffee Cappuccino Series",
+    category: "Series",
+    client: "Top Coffee, Temata Studios",
+    role: "Clapper",
+    description: "Mini series 4 episode untuk produk Top Coffee Cappuccino, dikemas dalam format cerita berseri yang ringan dan relatable untuk media sosial. Ditayangkan di Instagram.",
+    posterUrl: "/assets/projects/top-coffee-cappuccino-temata-studios/poster.jpg",
+    previewVideoUrl: "/assets/projects/top-coffee-cappuccino-temata-studios/preview_15s.mp4",
+    externalUrl: "https://www.instagram.com/reel/DaVAqiDBrOm/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
+    externalPlatform: "instagram",
+    featured: false,
+    order: 18,
+    tags: ["Mini Series", "Top Coffee", "Temata Studios"],
+    videos: [
+      { platform: "instagram", url: "https://www.instagram.com/reel/DaVAqiDBrOm/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 1 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DakJKN3yK4k/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 2 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/Da2SBxqR8Xd/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 3 (IG Reel)" },
+      { platform: "instagram", url: "https://www.instagram.com/reel/DbIL790hw9U/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 4 (IG Reel)" },
+    ],
+  },
+
+  // 19. Reku Relaunch Pack
+    {
     slug: "reku-relaunch-pack",
     title: "Reku Relaunch Pack",
     category: "Commercial",
@@ -156,8 +529,8 @@ export const projects: Project[] = [
     previewVideoUrl: "/assets/projects/reku-relaunch-pack-sunyata-studio/preview_15s.mp4",
     externalUrl: "https://youtu.be/0ESm0lJI-mo?si=SX_XaqSvV7Qo34av",
     externalPlatform: "youtube",
-    featured: true,
-    order: 3,
+    featured: false,
+    order: 19,
     tags: ["Commercial", "Fintech", "Reku", "Sunyata Studio"],
     gallery: [
       "/assets/projects/reku-relaunch-pack-sunyata-studio/WhatsApp_Image_2025-08-06_at_1.jpg",
@@ -184,192 +557,8 @@ export const projects: Project[] = [
     ],
   },
 
-  // 4. Detik-detik Dalam Hidup
-  {
-    slug: "detik-detik-dalam-hidup",
-    title: "Detik-detik Dalam Hidup",
-    category: "Series",
-    client: "Menjadi Manusia, Sunyata Studio",
-    role: "Clapper",
-    description: "Mini series antologi drama kehidupan yang mengeksplorasi pilihan hidup dan kedewasaan. Campaign content untuk channel Menjadi Manusia dalam 5 edisi yang tayang di Instagram.",
-    posterUrl: "/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/poster.jpg",
-    previewVideoUrl: "/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/C6i7gm4SVxW/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: true,
-    order: 4,
-    tags: ["Campaign", "Menjadi Manusia", "Drama"],
-    gallery: ["/assets/projects/detik-detik-dalam-hidup-menjadi-manusia/poster.jpg"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/C6i7gm4SVxW/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 1 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/C818wyZyw_E/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 2 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/C-aRsM8ybHA/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 3 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/C_vGA4ByLrO/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 4 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DITjZJySgvg/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Edisi 5 (IG Reel)" },
-    ],
-  },
-
-  // 5. Puma x McLaren
-  {
-    slug: "puma-x-mclaren",
-    title: "PUMA x McLaren",
-    category: "Commercial",
-    client: "PUMA x McLaren, Aman Studio",
-    role: "Unit Production Manager",
-    description: "Rangkaian konten campaign kolaborasi PUMA x McLaren Racing untuk region South East Asia. Menampilkan produk apparel & footwear dengan pendekatan visual dinamis bernuansa motorsport di feed dan reels Instagram.",
-    posterUrl: "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled.jpg",
-    previewVideoUrl: "/assets/projects/puma-x-mclaren-aman-studio/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DUxJDSFj2Wp/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: true,
-    order: 5,
-    tags: ["Campaign", "Fashion", "PUMA", "McLaren F1"],
-    gallery: [
-      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU_1.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Built_for_the_grid_Styled_for_the_streets_SEA_moves_in_PUMA_x_McLaren_Racing_RaceLouder_PU_3.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Check_out_the_MCL40_and_t.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_sp.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the_1.jpg",
-      "/assets/projects/puma-x-mclaren-aman-studio/Different_streets_Same_speed_SEA_voices_in_the_latest_PUMA_x_McLaren_Racing_fits_Turn_the_3.jpg",
-    ],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUxJDSFj2Wp/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 1" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUo-206iTpk/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 2" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUnmGnAkTOz/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Campaign Reel 3" },
-      { platform: "instagram", url: "https://www.instagram.com/p/DUpO304kf3L/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Lookbook Post 1" },
-      { platform: "instagram", url: "https://www.instagram.com/p/DUo-0eeCWcq/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Lookbook Post 2" },
-    ],
-  },
-
-  // 6. The Forestine - Ciputra CitraGarden City
-  {
-    slug: "the-forestine-ciputra",
-    title: "The Forestine - Ciputra CitraGarden City",
-    category: "Commercial",
-    client: "Ciputra CitraGarden City / Berimajinasi Ria",
-    role: "Unit Production Manager",
-    description: "Konten promosi properti untuk klaster The Forestine, Ciputra CitraGarden City, menonjolkan konsep hunian asri lewat pendekatan sinematik. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/the-forestine-ciputra-citygarden-berimajinasi-ria/poster.jpg",
-    previewVideoUrl: "/assets/projects/the-forestine-ciputra-citygarden-berimajinasi-ria/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DUFqhCXEuee/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 6,
-    tags: ["Commercial", "Property", "Ciputra"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUFqhCXEuee/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
-    ],
-  },
-
-  // 7. Allianz - Official Music Video
-  {
-    slug: "allianz-music-video",
-    title: "Allianz - Official Music Video",
-    category: "Music Video",
-    client: "Allianz, Berimajinasi Ria",
-    role: "Unit Production Manager",
-    description: "Music video resmi untuk brand campaign Allianz, memadukan narasi musikal dengan pesan perlindungan dalam format storytelling yang emosional. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/allianz-berimajinasi-ria/poster.jpg",
-    previewVideoUrl: "/assets/projects/allianz-berimajinasi-ria/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DUKlQvXEptT/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 7,
-    tags: ["Music Video", "Allianz", "Brand Campaign"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUKlQvXEptT/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Instagram Cut 1" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DUKksk3klTU/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Instagram Cut 2" },
-    ],
-  },
-
-  // 8. My Love Bedcover
-  {
-    slug: "my-love-bedcover",
-    title: "My Love Bedcover",
-    category: "Commercial",
-    client: "My Love, Berimajinasi Ria",
-    role: "Unit Production Manager",
-    description: "TVC produk bedcover My Love dengan pendekatan visual homey dan lifestyle, menonjolkan tekstur serta kenyamanan produk. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/my-love-bedcover-berimajinasi-rua/poster.jpg",
-    previewVideoUrl: "/assets/projects/my-love-bedcover-berimajinasi-rua/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DW56ABYj_y5/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 8,
-    tags: ["Commercial", "TVC", "My Love"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DW56ABYj_y5/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
-    ],
-  },
-
-  // 9. Kopi Kenangan x Drink Beng-beng
-  {
-    slug: "kopi-kenangan-x-beng-beng",
-    title: "Kopi Kenangan x Drink Beng-beng",
-    category: "Commercial",
-    client: "Kopi Kenangan, Aman Studio",
-    role: "Unit Production Manager",
-    description: "Konten kolaborasi Kopi Kenangan x Drink Beng-beng, kampanye produk cross-brand dengan eksekusi visual playful untuk media sosial. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/kopken-x-bengbeng-aman-studio/poster.jpg",
-    previewVideoUrl: "/assets/projects/kopken-x-bengbeng-aman-studio/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DVNT0_iCRhD/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 9,
-    tags: ["Commercial", "Digital Ads", "Kopi Kenangan"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DVNT0_iCRhD/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Watch on Instagram" },
-    ],
-  },
-
-  // 10. Kopi Kenangan Manifesto
-  {
-    slug: "kopi-kenangan-manifesto",
-    title: "Kopi Kenangan Manifesto",
-    category: "Commercial",
-    client: "Kopi Kenangan, Aman Studio",
-    role: "Unit Production Manager",
-    description: "Brand film manifesto Kopi Kenangan dengan pendekatan naratif untuk menyampaikan nilai dan visi brand ke audiens yang lebih luas. Ditayangkan di YouTube.",
-    posterUrl: "/assets/projects/manifesto-kopi-kenangan-aman-studio/poster.jpg",
-    previewVideoUrl: "/assets/projects/manifesto-kopi-kenangan-aman-studio/preview_15s.mp4",
-    externalUrl: "https://youtu.be/HAWMCxWKBgk?si=CDWKJHJYNtgYIdmJ",
-    externalPlatform: "youtube",
-    featured: false,
-    order: 10,
-    tags: ["Company Profile", "Brand Film", "Kopi Kenangan"],
-    videos: [
-      { platform: "youtube", url: "https://youtu.be/HAWMCxWKBgk?si=CDWKJHJYNtgYIdmJ", label: "Manifesto (YouTube)" },
-    ],
-  },
-
-  // 11. Top Coffee Cappuccino Mini Series
-  {
-    slug: "top-coffee-cappuccino",
-    title: "Top Coffee Cappuccino Series",
-    category: "Series",
-    client: "Top Coffee, Temata Studios",
-    role: "Clapper",
-    description: "Mini series 4 episode untuk produk Top Coffee Cappuccino, dikemas dalam format cerita berseri yang ringan dan relatable untuk media sosial. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/top-coffee-cappuccino-temata-studios/poster.jpg",
-    previewVideoUrl: "/assets/projects/top-coffee-cappuccino-temata-studios/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DaVAqiDBrOm/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 11,
-    tags: ["Mini Series", "Top Coffee", "Temata Studios"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DaVAqiDBrOm/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 1 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DakJKN3yK4k/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 2 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/Da2SBxqR8Xd/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 3 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DbIL790hw9U/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 4 (IG Reel)" },
-    ],
-  },
-
-  // 12. Soklin Pewangi Mini Series
-  {
+  // 20. SoKlin Pewangi Series
+    {
     slug: "soklin-pewangi",
     title: "SoKlin Pewangi Series",
     category: "Series",
@@ -381,7 +570,7 @@ export const projects: Project[] = [
     externalUrl: "https://www.instagram.com/reel/DbxtMx3h1_Z/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
     externalPlatform: "instagram",
     featured: false,
-    order: 12,
+    order: 20,
     tags: ["Mini Series", "SoKlin", "Temata Studios"],
     videos: [
       { platform: "instagram", url: "https://www.instagram.com/reel/DbxtMx3h1_Z/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 1 (IG Reel)" },
@@ -391,111 +580,8 @@ export const projects: Project[] = [
     ],
   },
 
-  // 13. Royale By Soklin Mini Series
-  {
-    slug: "royale-by-soklin",
-    title: "Royale by SoKlin Series",
-    category: "Series",
-    client: "Royale by SoKlin, Temata Studios",
-    role: "Clapper",
-    description: "Mini series 4 episode untuk lini produk premium Royale by SoKlin, dengan eksekusi visual elevated. Ditayangkan di Instagram.",
-    posterUrl: "/assets/projects/royale-by-soklin-temata-studios/poster.jpg",
-    previewVideoUrl: "/assets/projects/royale-by-soklin-temata-studios/preview_15s.mp4",
-    externalUrl: "https://www.instagram.com/reel/DcDu2_5jekB/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==",
-    externalPlatform: "instagram",
-    featured: false,
-    order: 13,
-    tags: ["Mini Series", "Royale by SoKlin", "Temata Studios"],
-    videos: [
-      { platform: "instagram", url: "https://www.instagram.com/reel/DcDu2_5jekB/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 1 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DcP0rDVAPfS/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA==", label: "Eps 2 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/DcvgaeEiPEz/?igsi=bWpsejMwMW5jMDNi", label: "Eps 3 (IG Reel)" },
-      { platform: "instagram", url: "https://www.instagram.com/reel/Dc8YW3VnAM0/?stkn=MXRqbG84ZDh3MjNwOQ==", label: "Eps 4 (IG Reel)" },
-    ],
-  },
-
-  // 14. Jurus Jitu - Harra
-  {
-    slug: "harra-jurus-jitu",
-    title: "Jurus Jitu - Harra",
-    category: "Music Video",
-    client: "Bloom Pictures",
-    role: "Unit Production Manager",
-    description: "Official Music Video 'Jurus Jitu' oleh band Harra. Visual dinamis penuh warna dengan koreografi set dan blocking kamera energik. Ditayangkan di YouTube.",
-    posterUrl: "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003522.png",
-    previewVideoUrl: "/assets/projects/jurus-jitu-harra-bloom-pictures/preview_15s.mp4",
-    externalUrl: "https://youtu.be/9xd-DQMDrHw?si=uJFW-FH8nrJfWK5C",
-    externalPlatform: "youtube",
-    featured: true,
-    order: 14,
-    tags: ["Music Video", "Bloom Pictures", "Harra"],
-    gallery: [
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003522.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003535.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003547.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003600.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003615.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003625.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003637.png",
-      "/assets/projects/jurus-jitu-harra-bloom-pictures/Screenshot_2025-06-17_003651.png",
-    ],
-    videos: [
-      { platform: "youtube", url: "https://youtu.be/9xd-DQMDrHw?si=uJFW-FH8nrJfWK5C", label: "Official MV (YouTube)" },
-    ],
-  },
-
-  // 15. Firasat - Selfi Yamma
-  {
-    slug: "selfi-yamma-firasat",
-    title: "Firasat - Selfi Yamma",
-    category: "Music Video",
-    client: "Seven Production / Sunyata Studio",
-    role: "Line Producer",
-    description: "Official Music Video lagu 'Firasat' oleh penyanyi Selfi Yamma. Produksi bernuansa dramatis dengan tata artistik dan pencahayaan sinematik kuat. Ditayangkan di YouTube.",
-    posterUrl: "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205521.png",
-    previewVideoUrl: "/assets/projects/firasat-selfi-yamma-sunyata-studio/preview_15s.mp4",
-    externalUrl: "https://youtu.be/yqi4CVUdPIk?si=VFvlmxvv4_gGda1u",
-    externalPlatform: "youtube",
-    featured: true,
-    order: 15,
-    tags: ["Music Video", "Sunyata Studio", "Selfi Yamma"],
-    gallery: [
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205521.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205637.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_205846.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210058.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210153.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210419.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/Screenshot_2025-06-17_210500.png",
-      "/assets/projects/firasat-selfi-yamma-sunyata-studio/image_2025-06-17_210847858.png",
-    ],
-    videos: [
-      { platform: "youtube", url: "https://youtu.be/yqi4CVUdPIk?si=VFvlmxvv4_gGda1u", label: "Official MV (YouTube)" },
-    ],
-  },
-
-  // 16. Temu Bertamu - Gia Sabila
-  {
-    slug: "temu-bertamu-gia-sabila",
-    title: "Temu Bertamu - Gia Sabila",
-    category: "Music Video",
-    client: "Trinity Optima Production",
-    role: "Art Crew",
-    description: "Official Music Video untuk Gia Sabila berjudul 'Temu Bertamu' di bawah naungan Trinity Optima Production. Ditayangkan di YouTube.",
-    posterUrl: "/assets/projects/temu-bertamu-gia-sabila-trinity-optima/poster.jpg",
-    previewVideoUrl: "/assets/projects/temu-bertamu-gia-sabila-trinity-optima/preview_15s.mp4",
-    externalUrl: "https://youtu.be/vhJbjb4P1Cc?si=fYlpyw4aPzQJr1wo",
-    externalPlatform: "youtube",
-    featured: true,
-    order: 16,
-    tags: ["Music Video", "Trinity Optima", "Gia Sabila"],
-    videos: [
-      { platform: "youtube", url: "https://youtu.be/vhJbjb4P1Cc?si=fYlpyw4aPzQJr1wo", label: "Official MV (YouTube)" },
-    ],
-  },
-
-  // 17. Terimalah Salam Pamitku
-  {
+  // 21. Terimalah Salam Pamitku
+    {
     slug: "terimalah-salam-pamitku",
     title: "Terimalah Salam Pamitku",
     category: "Short Film",
@@ -504,7 +590,7 @@ export const projects: Project[] = [
     description: "Film pendek naratif emosional bertema perpisahan dan penerimaan dengan pendekatan visual intim. Diproduksi di SAE Indonesia.",
     posterUrl: "/assets/projects/terimalah-salam-pamitku-sae-institute/WhatsApp_Image_2025-01-18_at_21.29.56.jpg",
     featured: false,
-    order: 17,
+    order: 21,
     tags: ["Short Film", "SAE Indonesia", "Drama"],
     gallery: [
       "/assets/projects/terimalah-salam-pamitku-sae-institute/WhatsApp_Image_2025-01-18_at_2.jpg",
@@ -523,37 +609,8 @@ export const projects: Project[] = [
     videos: [],
   },
 
-  // 18. Bintang Fajar
-  {
-    slug: "bintang-fajar",
-    title: "Bintang Fajar",
-    category: "Short Film",
-    client: "SAE Indonesia",
-    role: "Line Producer",
-    description: "Film pendek fiksi naratif yang mengeksplorasi perjuangan dan dinamika metropolitan dengan pendekatan visual atmosferik malam hari.",
-    posterUrl: "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_2.jpg",
-    featured: false,
-    order: 18,
-    tags: ["Short Film", "SAE Indonesia", "Drama"],
-    gallery: [
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_2.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.21.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.21_1_.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.22.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.22_1_.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-16_at_23.41.23.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2025-06-17_at_0.jpg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_1.jpeg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.17.52.jpeg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.18.29.jpeg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.20.08.jpeg",
-      "/assets/projects/bintang-fajar-sae-institute/WhatsApp_Image_2026-08-26_at_15.20.52.jpeg",
-    ],
-    videos: [],
-  },
-
-  // 19. Neon Race
-  {
+  // 22. Neon Race
+    {
     slug: "neon-race",
     title: "Neon Race",
     category: "Short Film",
@@ -562,7 +619,7 @@ export const projects: Project[] = [
     description: "Karya otomotif aksi dinamis dengan pencahayaan neon malam hari dan teknik rigging kamera berkecepatan tinggi.",
     posterUrl: "/assets/projects/neon-race-sae-institute/shigeru_jpg_neoncar-168.jpg",
     featured: false,
-    order: 19,
+    order: 22,
     tags: ["Short Film", "Action", "Automotive"],
     gallery: [
       "/assets/projects/neon-race-sae-institute/shigeru_jpg_neoncar-63.jpg",
@@ -645,8 +702,9 @@ export const filmographyData: FilmographyEntry[] = [
   { id: "f-19", title: "My Love Bedcover", role: "Unit Production Manager", productionHouse: "Berimajinasi Ria", type: "Commercial" },
   { id: "f-20", title: "The Forestine - Ciputra CitraGarden City", role: "Unit Production Manager", productionHouse: "Berimajinasi Ria", type: "Commercial" },
   { id: "f-21", title: "PUMA x McLaren", role: "Unit Production Manager", productionHouse: "Aman Studio", type: "Campaign" },
-  { id: "f-21b", title: "Insert Reguler", role: "Production Assistant", productionHouse: "TRANS TV", type: "Infotainment" },
   // === PRODUCTION ASSISTANT ===
+  { id: "f-21b", title: "Insert Reguler", role: "Production Assistant", productionHouse: "TRANS TV", type: "Infotainment" },
+  { id: "f-46", title: "Kuis Digoda", role: "Production Assistant", productionHouse: "TRANS TV", type: "TV Program" },
   { id: "f-22", title: "Terikat, Tak Senyawa", role: "Production Assistant", productionHouse: "SAE Indonesia", type: "Short Film" },
   { id: "f-23", title: "Sebelah Mata Eike", role: "Production Assistant", productionHouse: "SAE Indonesia", type: "Short Film" },
   { id: "f-24", title: "5 MB of Renaissance", role: "Production Assistant", productionHouse: "SAE Indonesia", type: "Short Film" },
@@ -676,4 +734,5 @@ export const filmographyData: FilmographyEntry[] = [
   { id: "f-43", title: "SoKlin Pewangi", role: "Clapper", productionHouse: "Temata Studios", type: "Series" },
   { id: "f-44", title: "Royale by SoKlin", role: "Clapper", productionHouse: "Temata Studios", type: "Series" },
   { id: "f-45", title: "Jakarta Aquarium Safari", role: "Clapper", productionHouse: "Temata Studios", type: "Company Profile" },
+  { id: "f-47", title: "SoKlin EDP Series", role: "Clapper", productionHouse: "Temata Studios", type: "Series" },
 ];

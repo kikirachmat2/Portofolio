@@ -5,44 +5,51 @@ import { Project } from '@/types/portfolio';
 import { X, Images, ChevronLeft, ChevronRight, ExternalLink, Play } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import VideoPreviewPopup from './VideoPreviewPopup';
+import { EASE_CINEMA } from '@/lib/motion';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
-function getYouTubeId(url: string): string | null {
-  if (!url) return null;
-  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|v\/|shorts\/))([\w-]{11})/);
-  return match ? match[1] : null;
-}
-
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeStillIdx, setActiveStillIdx] = useState<number | null>(null);
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
 
-  // Close on escape key
+  // Reset modal sub-states only when switching projects
   useEffect(() => {
+    setActiveVideoIndex(null);
+    setActiveStillIdx(null);
+  }, [project]);
+
+  // Close on escape key & arrow navigation in gallery lightbox
+  useEffect(() => {
+    const galleryLen = project?.gallery?.length ?? 0;
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (activeVideoIndex !== null) return;
       if (e.key === 'Escape') {
         if (activeStillIdx !== null) {
           setActiveStillIdx(null);
         } else {
           onClose();
         }
+      } else if (activeStillIdx !== null && galleryLen > 1) {
+        if (e.key === 'ArrowRight') {
+          setActiveStillIdx((activeStillIdx + 1) % galleryLen);
+        } else if (e.key === 'ArrowLeft') {
+          setActiveStillIdx((activeStillIdx - 1 + galleryLen) % galleryLen);
+        }
       }
     };
     if (project) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
-      // Reset video state when a new project is opened
-      setActiveVideoIndex(null);
     }
     return () => {
       document.body.style.overflow = 'unset';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose, activeStillIdx]);
+  }, [project, onClose, activeStillIdx, activeVideoIndex]);
 
   if (!project) return null;
 
@@ -50,9 +57,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const isBrandLogo = project.posterUrl?.includes('logo-brand');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8">
       {/* Backdrop */}
-      <div
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.2 }}
         className="absolute inset-0 bg-black/90 backdrop-blur-md"
         onClick={onClose}
       />
@@ -62,7 +73,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         initial={{ opacity: 0, scale: 0.96, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 15 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.28, ease: EASE_CINEMA }}
         className="relative w-full max-w-4xl max-h-[90dvh] sm:max-h-[88vh] bg-[#0E0E0E] border border-white/10 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col"
       >
         {/* Close Button (Fixed Top-Right with High Z-Index & Safe Tap Target) */}
@@ -133,7 +144,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-2.5 text-xs font-mono text-gray-400">
                 {project.client && (
                   <span>
-                    {project.slug === 'insert-reguler' ? 'TV Networks' : 'Client / PH'}: <strong className="text-gray-200">{project.client}</strong>
+                    {project.category === 'TV & Broadcast' ? 'TV Network' : 'Client / PH'}: <strong className="text-gray-200">{project.client}</strong>
                   </span>
                 )}
                 {project.role && (
@@ -156,47 +167,26 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="space-y-2.5 pt-1">
                 <div className="flex items-center justify-between">
                   <p className="text-[10px] font-mono uppercase tracking-widest text-gray-400 font-bold">
-                    WATCH ONLINE ({project.videos.length} LINKS)
+                    WATCH ONLINE ({project.videos.length} {project.videos.length === 1 ? 'LINK' : 'LINKS'})
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
-                  {project.videos.map((video, i) => {
-                    const ytId = getYouTubeId(video.url);
-                    return (
-                      <div
-                        key={i}
-                        className="min-w-0"
+                  {project.videos.map((video, i) => (
+                    <div key={i} className="min-w-0">
+                      <button
+                        type="button"
+                        onClick={() => setActiveVideoIndex(i)}
+                        className="w-full inline-flex items-center justify-between gap-2 px-4 py-3 sm:py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-md bg-[#C84B2F] hover:bg-[#D85A3F] active:scale-[0.98] text-white shadow-[#C84B2F]/20"
+                        aria-label={`Preview ${video.label}`}
                       >
-                        {true ? (
-                          <button
-                            type="button"
-                            onClick={() => setActiveVideoIndex(i)}
-                            className="w-full inline-flex items-center justify-between gap-2 px-4 py-3 sm:py-2.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-md bg-[#C84B2F] hover:bg-[#D85A3F] active:scale-[0.98] text-white shadow-[#C84B2F]/20"
-                            aria-label={`Preview ${video.label}`}
-                          >
-                            <span className="inline-flex min-w-0 items-center gap-2">
-                              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                              <span className="truncate">{video.label}</span>
-                            </span>
-                            <Play className="w-3 h-3 fill-current opacity-80 shrink-0" />
-                          </button>
-                        ) : (
-                          <a
-                            href={video.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="w-full inline-flex items-center justify-between gap-2 px-4 py-3 sm:py-2.5 rounded-xl bg-[#C84B2F] hover:bg-[#D85A3F] active:scale-[0.98] text-white text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-md shadow-[#C84B2F]/20"
-                          >
-                            <span className="inline-flex min-w-0 items-center gap-2">
-                              <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                              <span className="truncate">{video.label}</span>
-                            </span>
-                            <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                          </a>
-                        )}
-                      </div>
-                    );
-                  })}
+                        <span className="inline-flex min-w-0 items-center gap-2">
+                          <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                          <span className="truncate">{video.label}</span>
+                        </span>
+                        <Play className="w-3 h-3 fill-current opacity-80 shrink-0" />
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
             ) : project.externalUrl ? (
@@ -276,7 +266,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
       </motion.div>
 
-      {activeVideoIndex !== null && project.videos[activeVideoIndex] && <VideoPreviewPopup videos={project.videos} index={activeVideoIndex} projectTitle={project.title} poster={project.posterUrl} onClose={() => setActiveVideoIndex(null)} onChange={setActiveVideoIndex} />}
+      <AnimatePresence>
+        {activeVideoIndex !== null && project.videos[activeVideoIndex] && (
+          <VideoPreviewPopup
+            videos={project.videos}
+            index={activeVideoIndex}
+            projectTitle={project.title}
+            poster={project.posterUrl}
+            onClose={() => setActiveVideoIndex(null)}
+            onChange={setActiveVideoIndex}
+          />
+        )}
+      </AnimatePresence>
 
       {/* High-Res Gallery Still Lightbox */}
       <AnimatePresence>

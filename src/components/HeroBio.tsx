@@ -1,15 +1,55 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { EASE_CINEMA } from '@/lib/motion';
 
 export default function HeroBio() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.35]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="section-dark relative min-h-[100svh] min-h-[100dvh] h-screen flex flex-col justify-center overflow-hidden w-full max-w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-20 select-none">
-      
+    <section
+      ref={sectionRef}
+      className="section-dark relative min-h-[100svh] min-h-[100dvh] h-screen flex flex-col justify-center overflow-hidden w-full max-w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-20 select-none"
+    >
       {/* Ambient background video with subtle cinematic gradient - 100% full bleed */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-25">
+      <motion.div
+        style={prefersReduced ? undefined : { y: videoY }}
+        className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-25"
+      >
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
@@ -23,27 +63,20 @@ export default function HeroBio() {
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/50" />
-      </div>
+      </motion.div>
 
       {/* Subtle luxury ambient glow orb behind typography */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#C84B2F]/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Ultra-Clean Iconic Hero — Kiki Gede, Rachmat Proporsional & Rapi */}
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-5xl flex flex-col"
-        >
+      <motion.div
+        style={prefersReduced ? undefined : { y: titleY, opacity: titleOpacity }}
+        className="relative z-10 max-w-6xl mx-auto w-full"
+      >
+        <div className="max-w-5xl flex flex-col">
           {/* 1. KIKI (Bigger, Bold & Confident) */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-            className="text-white font-display font-black uppercase tracking-tighter leading-[0.84] block"
+          <h1
+            className="text-white font-display font-black uppercase tracking-tighter leading-[0.84] block overflow-hidden"
             style={{
               fontFamily: 'var(--font-syne)',
               fontSize: 'clamp(4.2rem, 17vw, 12.5rem)',
@@ -51,16 +84,19 @@ export default function HeroBio() {
               overflowWrap: 'normal',
             }}
           >
-            Kiki
-          </motion.h1>
+            <motion.span
+              initial={prefersReduced ? { opacity: 1 } : { y: '105%', opacity: 0.001 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.06, ease: EASE_CINEMA }}
+              className="block"
+            >
+              Kiki
+            </motion.span>
+          </h1>
 
           {/* 2. RACHMAT (Smaller & Perfectly Proportionate to Fit Any Screen) */}
-          <motion.span
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-gray-300 to-gray-500 font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.9] block mt-1 sm:mt-2"
+          <span
+            className="font-display font-black uppercase tracking-tight sm:tracking-tighter leading-[0.9] block mt-1 sm:mt-2 overflow-hidden"
             style={{
               fontFamily: 'var(--font-syne)',
               fontSize: 'clamp(2.1rem, 8.8vw, 6.8rem)',
@@ -68,11 +104,17 @@ export default function HeroBio() {
               overflowWrap: 'normal',
             }}
           >
-            Rachmat.
-          </motion.span>
-        </motion.div>
-      </div>
-
+            <motion.span
+              initial={prefersReduced ? { opacity: 1 } : { y: '105%', opacity: 0.001 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.16, ease: EASE_CINEMA }}
+              className="block text-transparent bg-clip-text bg-gradient-to-r from-gray-100 via-gray-300 to-gray-500"
+            >
+              Rachmat.
+            </motion.span>
+          </span>
+        </div>
+      </motion.div>
     </section>
   );
 }

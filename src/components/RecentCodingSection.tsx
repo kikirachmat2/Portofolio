@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { fallbackCodingProjects, CodingProject } from '@/data/coding-projects';
 import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { EASE_CINEMA, VIEWPORT_ONCE } from '@/lib/motion';
 
 const PAGE_SIZE = 6;
 
@@ -58,14 +59,18 @@ export default function RecentCodingSection() {
         
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14 border-b border-white/10 pb-6 sm:pb-8"
         >
-          <div>
-            <h2
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: '105%', opacity: 0.001 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.75, ease: EASE_CINEMA }}
               className="text-white font-display font-black uppercase leading-none tracking-tight sm:tracking-tighter"
               style={{
                 fontFamily: 'var(--font-syne)',
@@ -74,7 +79,7 @@ export default function RecentCodingSection() {
               }}
             >
               Recent Code
-            </h2>
+            </motion.h2>
           </div>
 
           <div className="flex flex-col sm:items-end gap-3">
@@ -116,15 +121,18 @@ export default function RecentCodingSection() {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPage}
-              initial={{ opacity: 0, x: direction > 0 ? 40 : -40 }}
+              initial={{ opacity: 0, x: direction > 0 ? 28 : -28 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction > 0 ? -40 : 40 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, x: direction > 0 ? -28 : 28 }}
+              transition={{ duration: 0.3, ease: EASE_CINEMA }}
               className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
             >
               {visibleProjects.map((project, idx) => (
-                <div
+                <motion.div
                   key={project.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: idx * 0.045, ease: EASE_CINEMA }}
                   className="group p-6 sm:p-7 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-[#C84B2F]/40 backdrop-blur-md transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1"
                 >
                   <div>
@@ -179,10 +187,10 @@ export default function RecentCodingSection() {
                       href={project.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-gray-300 hover:text-white uppercase tracking-wider font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-gray-300 hover:text-white uppercase tracking-wider font-semibold transition-colors group/link"
                     >
                       <span>Source Code</span>
-                      <ExternalLink className="w-3 h-3 text-[#C84B2F]" />
+                      <ExternalLink className="w-3 h-3 text-[#C84B2F] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                     </a>
 
                     {project.homepage && (
@@ -190,14 +198,14 @@ export default function RecentCodingSection() {
                         href={project.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-[#C84B2F] hover:text-[#d95d43] uppercase tracking-wider font-semibold transition-colors ml-auto"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-[#C84B2F] hover:text-[#d95d43] uppercase tracking-wider font-semibold transition-colors ml-auto group/link"
                       >
                         <span>Live App</span>
-                        <ExternalLink className="w-3 h-3" />
+                        <ExternalLink className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                       </a>
                     )}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
           </AnimatePresence>

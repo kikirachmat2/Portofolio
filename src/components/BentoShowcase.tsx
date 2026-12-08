@@ -5,66 +5,95 @@ import { usePortfolio } from '@/context/PortfolioContext';
 import { Project } from '@/types/portfolio';
 import ProjectModal from './ProjectModal';
 import { ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { EASE_CINEMA, SPRING_PILL, VIEWPORT_ONCE } from '@/lib/motion';
 
 const CATEGORIES: { id: string; label: string; filterTypes?: string[] }[] = [
   { id: 'all', label: 'All Works' },
   { id: 'films', label: 'Films', filterTypes: ['Feature Film', 'Short Film'] },
   { id: 'Series', label: 'Series', filterTypes: ['Series'] },
-  { id: 'Infotainment', label: 'Infotainment', filterTypes: ['Infotainment'] },
+  { id: 'TV & Broadcast', label: 'TV & Broadcast', filterTypes: ['TV & Broadcast'] },
   { id: 'Commercial', label: 'Commercial', filterTypes: ['Commercial'] },
   { id: 'Music Video', label: 'Music Videos', filterTypes: ['Music Video'] },
 ];
 
-function ProjectCard({ project, idx, isHero, onOpenModal }: {
+function ProjectCard({ project, idx, isHero, autoPlayInView, onOpenModal }: {
   project: Project;
   idx: number;
   isHero?: boolean;
+  autoPlayInView?: boolean;
   onOpenModal: (p: Project) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
+    if (!project.previewVideoUrl) return;
     const video = videoRef.current;
-    if (!video) return;
+    const card = cardRef.current;
+    if (!video || !card) return;
 
-    video.play().catch(() => {});
+    const isHoverDevice = window.matchMedia('(hover: hover)').matches;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoadVideo(true);
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { rootMargin: '100px 0px', threshold: 0.05 }
-    );
-
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
+    if (autoPlayInView) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setShouldLoadVideo(true);
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        },
+        { rootMargin: '100px 0px', threshold: 0.15 }
+      );
+      observer.observe(card);
+      return () => observer.disconnect();
     }
 
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    if (!isHoverDevice) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setShouldLoadVideo(true);
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        },
+        { rootMargin: '-25% 0px -25% 0px', threshold: 0.1 }
+      );
+      observer.observe(card);
+      return () => observer.disconnect();
+    }
+  }, [autoPlayInView, project.previewVideoUrl]);
+
+  const handleMouseEnter = () => {
+    if (!project.previewVideoUrl || autoPlayInView) return;
+    setShouldLoadVideo(true);
+    videoRef.current?.play().catch(() => {});
+  };
+
+  const handleMouseLeave = () => {
+    if (!project.previewVideoUrl || autoPlayInView) return;
+    videoRef.current?.pause();
+  };
 
   const isBrandLogo = project.posterUrl?.includes('logo-brand');
 
   return (
     <motion.div
       ref={cardRef}
-      layout
-      initial={{ opacity: 0, y: 30 }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: 0.55, delay: Math.min((idx % 3) * 0.08, 0.2), ease: [0.16, 1, 0.3, 1] }}
+      viewport={VIEWPORT_ONCE}
+      transition={{ duration: 0.55, delay: Math.min((idx % 3) * 0.06, 0.16), ease: EASE_CINEMA }}
       onClick={() => onOpenModal(project)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       className={`project-card group cursor-pointer flex flex-col w-full min-w-0 ${
         isHero ? 'sm:col-span-2 lg:col-span-2' : 'col-span-1'
       }`}
@@ -96,7 +125,7 @@ function ProjectCard({ project, idx, isHero, onOpenModal }: {
             <video
               ref={videoRef}
               src={shouldLoadVideo ? project.previewVideoUrl : undefined}
-              autoPlay
+              autoPlay={Boolean(autoPlayInView)}
               muted
               loop
               playsInline
@@ -120,7 +149,7 @@ function ProjectCard({ project, idx, isHero, onOpenModal }: {
             className={`w-full h-full ${
               isBrandLogo
                 ? 'object-contain p-8 sm:p-14 bg-[#121212]'
-                : 'object-cover object-center filter grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100'
+                : 'object-cover object-center'
             } transition-all duration-700 ease-out group-hover:scale-105`}
           />
         ) : (
@@ -204,16 +233,20 @@ export default function BentoShowcase() {
     <section className="section-light w-full py-16 sm:py-24 md:py-32 overflow-hidden border-t border-black/10" id="works">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
 
-        {/* Section Header with Bi-Directional Scroll Animation */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12 border-b border-black/10 pb-6 sm:pb-8"
         >
-          <div>
-            <h2
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: '105%', opacity: 0.001 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.75, ease: EASE_CINEMA }}
               className="text-ink font-display font-black uppercase leading-none"
               style={{
                 fontFamily: 'var(--font-syne)',
@@ -222,7 +255,7 @@ export default function BentoShowcase() {
               }}
             >
               Selected Works
-            </h2>
+            </motion.h2>
           </div>
 
           <p className="font-mono text-inkLight text-xs sm:text-sm">
@@ -230,43 +263,61 @@ export default function BentoShowcase() {
           </p>
         </motion.div>
 
-        {/* Minimal Category Filter Tabs with Touch-Safe Horizontal Scroll */}
+        {/* Minimal Category Filter Tabs with Sliding Spring Pill */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.45, ease: EASE_CINEMA }}
           className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8 sm:mb-12"
         >
-          {CATEGORIES.map(c => (
-            <button
-              key={c.id}
-              onClick={() => setActiveCat(c.id)}
-              className={`px-4 py-2 text-xs font-mono font-medium rounded-full transition-all whitespace-nowrap border shrink-0 ${
-                activeCat === c.id
-                  ? 'bg-ink text-[#F0ECE5] border-ink shadow-sm'
-                  : 'bg-white/80 text-inkLight border-black/10 hover:border-black/30 hover:text-ink'
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
+          {CATEGORIES.map(c => {
+            const isActive = activeCat === c.id;
+            return (
+              <button
+                key={c.id}
+                onClick={() => setActiveCat(c.id)}
+                className={`relative z-10 px-4 py-2 text-xs font-mono font-medium rounded-full transition-colors whitespace-nowrap border shrink-0 ${
+                  isActive
+                    ? 'text-[#F0ECE5] border-transparent'
+                    : 'bg-white/80 text-inkLight border-black/10 hover:border-black/30 hover:text-ink'
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="works-active-tab"
+                    transition={SPRING_PILL}
+                    className="absolute inset-0 rounded-full bg-ink -z-10 shadow-sm"
+                  />
+                )}
+                {c.label}
+              </button>
+            );
+          })}
         </motion.div>
 
         {/* Bento Grid Layout (Hero Card + Grid Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 w-full">
-          <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCat}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.24, ease: EASE_CINEMA }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 w-full"
+          >
             {filtered.map((project, idx) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
                 idx={idx}
                 isHero={idx === 0 && activeCat === 'all'}
+                autoPlayInView={idx === 0 || (idx === 1 && activeCat === 'all')}
                 onOpenModal={setSelected}
               />
             ))}
-          </AnimatePresence>
-        </div>
+          </motion.div>
+        </AnimatePresence>
 
       </div>
 

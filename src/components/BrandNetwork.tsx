@@ -3,6 +3,7 @@
 import React from 'react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { motion } from 'framer-motion';
+import { EASE_CINEMA, VIEWPORT_ONCE } from '@/lib/motion';
 
 export default function BrandNetwork() {
   const { data } = usePortfolio();
@@ -18,16 +19,20 @@ export default function BrandNetwork() {
     <section className="section-light w-full py-16 sm:py-24 md:py-32 border-t border-black/10 overflow-hidden" id="network">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         
-        {/* Section Header with Bi-Directional Scroll Animation */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-14 border-b border-black/10 pb-8"
         >
-          <div>
-            <h2
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: '105%', opacity: 0.001 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.75, ease: EASE_CINEMA }}
               className="text-ink font-display font-black uppercase leading-none"
               style={{
                 fontFamily: 'var(--font-syne)',
@@ -36,7 +41,7 @@ export default function BrandNetwork() {
               }}
             >
               Networks, Studios & Brands
-            </h2>
+            </motion.h2>
           </div>
           <p className="font-mono text-inkLight text-xs sm:text-sm">
             <strong className="text-ink font-bold">{logos.length}</strong> PARTNERS
@@ -49,8 +54,8 @@ export default function BrandNetwork() {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.4 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.4, ease: EASE_CINEMA }}
               className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-inkLight font-semibold mb-4 sm:mb-6 flex items-center gap-2"
             >
               <span>Television Networks & Broadcast</span>
@@ -60,11 +65,11 @@ export default function BrandNetwork() {
               {tvLogos.map((item, idx) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  initial={{ opacity: 0, scale: 0.97, y: 14 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: Math.min((idx % 6) * 0.05, 0.2) }}
-                  className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-[#C84B2F]/20 hover:border-[#C84B2F]/60 hover:shadow-lg transition-all duration-300 min-h-[95px] sm:min-h-[120px]"
+                  viewport={VIEWPORT_ONCE}
+                  transition={{ duration: 0.45, delay: Math.min((idx % 6) * 0.035, 0.18), ease: EASE_CINEMA }}
+                  className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-[#C84B2F]/20 hover:border-[#C84B2F]/60 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 min-h-[95px] sm:min-h-[120px]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -82,13 +87,13 @@ export default function BrandNetwork() {
           </div>
         )}
 
-        {/* 2. Production Houses Grid with Staggered Bi-Directional Animation */}
+        {/* 2. Production Houses Grid */}
         <div className="mb-10 sm:mb-14">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.4 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.4, ease: EASE_CINEMA }}
             className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-inkLight font-semibold mb-4 sm:mb-6"
           >
             Production Houses
@@ -97,11 +102,11 @@ export default function BrandNetwork() {
             {phLogos.map((item, idx) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                initial={{ opacity: 0, scale: 0.97, y: 14 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: Math.min((idx % 6) * 0.05, 0.2) }}
-                className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-black/10 hover:border-black/30 hover:shadow-md transition-all duration-300 min-h-[85px] sm:min-h-[110px]"
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, delay: Math.min((idx % 6) * 0.035, 0.18), ease: EASE_CINEMA }}
+                className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-black/10 hover:border-black/30 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 min-h-[85px] sm:min-h-[110px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -118,13 +123,13 @@ export default function BrandNetwork() {
           </div>
         </div>
 
-        {/* 3. Commercial Brands Grid with Staggered Bi-Directional Animation */}
+        {/* 3. Commercial Brands Grid */}
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.4 }}
+            viewport={VIEWPORT_ONCE}
+            transition={{ duration: 0.4, ease: EASE_CINEMA }}
             className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-inkLight font-semibold mb-4 sm:mb-6"
           >
             Brands & Clients
@@ -133,11 +138,11 @@ export default function BrandNetwork() {
             {brandLogos.map((item, idx) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                initial={{ opacity: 0, scale: 0.97, y: 14 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: Math.min((idx % 6) * 0.05, 0.2) }}
-                className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-black/10 hover:border-black/30 hover:shadow-md transition-all duration-300 min-h-[85px] sm:min-h-[110px]"
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: 0.45, delay: Math.min((idx % 6) * 0.035, 0.18), ease: EASE_CINEMA }}
+                className="group relative flex flex-col items-center justify-center p-3 sm:p-5 rounded-2xl bg-white border border-black/10 hover:border-black/30 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 min-h-[85px] sm:min-h-[110px]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

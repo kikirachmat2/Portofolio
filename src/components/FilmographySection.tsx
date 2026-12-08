@@ -5,6 +5,7 @@ import { usePortfolio } from '@/context/PortfolioContext';
 import { FilmographyEntry } from '@/types/portfolio';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { EASE_CINEMA, SPRING_PILL, VIEWPORT_ONCE } from '@/lib/motion';
 
 const ITEMS_PER_PAGE = 10;
 
@@ -12,7 +13,7 @@ const CATEGORIES = [
   { id: 'ALL', label: 'All Works' },
   { id: 'FILM', label: 'Films', types: ['Short Film', 'Feature Film'] },
   { id: 'SERIES', label: 'Series', types: ['Series', 'Mini Series'] },
-  { id: 'INFOTAINMENT', label: 'Infotainment', types: ['Infotainment'] },
+  { id: 'BROADCAST', label: 'TV & Broadcast', types: ['Infotainment', 'TV Program'] },
   { id: 'COMMERCIAL', label: 'Commercial & MVs', types: ['Commercial', 'Campaign', 'Music Video', 'Company Profile'] },
 ];
 
@@ -91,7 +92,7 @@ export default function FilmographySection() {
   // Slide Animation Variants
   const slideVariants = {
     enter: (direction: 'left' | 'right') => ({
-      x: direction === 'right' ? 35 : -35,
+      x: direction === 'right' ? 24 : -24,
       opacity: 0,
     }),
     center: {
@@ -99,7 +100,7 @@ export default function FilmographySection() {
       opacity: 1,
     },
     exit: (direction: 'left' | 'right') => ({
-      x: direction === 'right' ? -35 : 35,
+      x: direction === 'right' ? -24 : 24,
       opacity: 0,
     }),
   };
@@ -108,16 +109,20 @@ export default function FilmographySection() {
     <section className="section-light w-full py-16 sm:py-24 md:py-32 border-t border-black/10 overflow-hidden" id="filmography">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
 
-        {/* Section Header with Bi-Directional Scroll Animation */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.55, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12 border-b border-black/10 pb-6 sm:pb-8"
         >
-          <div>
-            <h2
+          <div className="overflow-hidden">
+            <motion.h2
+              initial={{ y: '105%', opacity: 0.001 }}
+              whileInView={{ y: '0%', opacity: 1 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.75, ease: EASE_CINEMA }}
               className="text-ink font-display font-black uppercase leading-none tracking-tight sm:tracking-tighter"
               style={{
                 fontFamily: 'var(--font-syne)',
@@ -127,7 +132,7 @@ export default function FilmographySection() {
               }}
             >
               Archive
-            </h2>
+            </motion.h2>
           </div>
 
           <p className="font-mono text-inkLight text-xs sm:text-sm shrink-0">
@@ -137,27 +142,37 @@ export default function FilmographySection() {
 
         {/* Controls: Category Tabs & Search (Touch Swipe Safe) */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.45, ease: EASE_CINEMA }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-6 sm:mb-8"
         >
-          {/* Category Tabs with safe mobile padding */}
+          {/* Category Tabs with safe mobile padding & sliding pill */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1.5 -mx-4 px-4 sm:mx-0 sm:px-0">
-            {CATEGORIES.map(c => (
-              <button
-                key={c.id}
-                onClick={() => handleCategoryChange(c.id)}
-                className={`px-4 py-2 text-xs font-mono font-medium rounded-full transition-all whitespace-nowrap border shrink-0 ${
-                  activeCategory === c.id
-                    ? 'bg-ink text-[#F0ECE5] border-ink shadow-sm'
-                    : 'bg-white/80 text-inkLight border-black/10 hover:border-black/30 hover:text-ink'
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
+            {CATEGORIES.map(c => {
+              const isActive = activeCategory === c.id;
+              return (
+                <button
+                  key={c.id}
+                  onClick={() => handleCategoryChange(c.id)}
+                  className={`relative z-10 px-4 py-2 text-xs font-mono font-medium rounded-full transition-colors whitespace-nowrap border shrink-0 ${
+                    isActive
+                      ? 'text-[#F0ECE5] border-transparent'
+                      : 'bg-white/80 text-inkLight border-black/10 hover:border-black/30 hover:text-ink'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="archive-active-tab"
+                      transition={SPRING_PILL}
+                      className="absolute inset-0 rounded-full bg-ink -z-10 shadow-sm"
+                    />
+                  )}
+                  {c.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Search Box */}
@@ -191,7 +206,7 @@ export default function FilmographySection() {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.28, ease: EASE_CINEMA }}
               className="w-full"
             >
               {/* 1. Desktop & Tablet Table Layout */}
@@ -213,7 +228,7 @@ export default function FilmographySection() {
                         className="flex items-center px-6 py-3.5 hover:bg-black/[0.025] transition-colors group relative"
                       >
                         {/* Hover Left Accent Line */}
-                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C84B2F] opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#C84B2F] scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-200" />
 
                         {/* Number */}
                         <div className="w-12 text-xs font-mono text-inkLight/60 group-hover:text-ink">
@@ -309,7 +324,8 @@ export default function FilmographySection() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={VIEWPORT_ONCE}
+              transition={{ duration: 0.4, ease: EASE_CINEMA }}
               className="mt-8 pt-6 border-t border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs"
             >
               <span className="text-inkLight text-[11px] sm:text-xs order-2 sm:order-1 text-center sm:text-left">
@@ -331,12 +347,19 @@ export default function FilmographySection() {
                   <button
                     key={p}
                     onClick={() => goToPage(p)}
-                    className={`w-8 h-8 rounded-xl font-bold text-xs transition-all flex items-center justify-center border ${
+                    className={`relative z-10 w-8 h-8 rounded-xl font-bold text-xs transition-colors flex items-center justify-center border ${
                       p === safePage
-                        ? 'bg-ink text-[#F0ECE5] border-ink shadow-sm'
+                        ? 'text-[#F0ECE5] border-transparent'
                         : 'bg-white text-inkLight border-black/10 hover:border-black/30 hover:text-ink'
                     }`}
                   >
+                    {p === safePage && (
+                      <motion.span
+                        layoutId="archive-active-page"
+                        transition={SPRING_PILL}
+                        className="absolute inset-0 rounded-xl bg-ink -z-10 shadow-sm"
+                      />
+                    )}
                     {p}
                   </button>
                 ))}
