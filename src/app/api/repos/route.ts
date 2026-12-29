@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { fallbackCodingProjects, CodingProject } from '@/data/coding-projects';
 
-export const revalidate = 30; // Cache on edge for 30 seconds, then revalidate in background
+export const revalidate = 3600; // Cache on edge for 1 hour
 
 export async function GET() {
   try {
@@ -13,13 +13,13 @@ export async function GET() {
     // 1. Fetch user's public repos from kikirachmat2
     const userReposPromise = fetch(
       'https://api.github.com/users/kikirachmat2/repos?sort=updated&direction=desc&per_page=30',
-      { headers, next: { revalidate: 60 } }
+      { headers, next: { revalidate: 3600 } }
     );
 
     // 2. Fetch external featured repo (acongai/Acong-AI)
     const acongRepoPromise = fetch(
       'https://api.github.com/repos/acongai/Acong-AI',
-      { headers, next: { revalidate: 60 } }
+      { headers, next: { revalidate: 3600 } }
     );
 
     const [userRes, acongRes] = await Promise.allSettled([userReposPromise, acongRepoPromise]);
@@ -89,7 +89,7 @@ export async function GET() {
 
     return NextResponse.json(projects, {
       headers: {
-        'Cache-Control': 'public, max-age=0, s-maxage=30, stale-while-revalidate=60',
+        'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=7200',
       }
     });
   } catch (err) {
